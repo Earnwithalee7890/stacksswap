@@ -1,0 +1,40 @@
+(use-trait sip-010-trait .sip-010-trait.sip-010-trait)
+
+(define-constant err-invalid-amount (err u100))
+(define-constant err-insufficient-balance (err u101))
+
+(define-public (swap-a-for-b (amount uint) (token-a-trait <sip-010-trait>) (token-b-trait <sip-010-trait>))
+    (let (
+        (sender tx-sender)
+        (contract-address (as-contract tx-sender))
+    )
+        (asserts! (> amount u0) err-invalid-amount)
+        ;; Transfer Token A from sender to contract
+        (try! (contract-call? token-a-trait transfer amount sender contract-address none))
+        ;; Transfer Token B from contract to sender
+        (as-contract (contract-call? token-b-trait transfer amount contract-address sender none))
+    )
+)
+
+(define-public (swap-b-for-a (amount uint) (token-b-trait <sip-010-trait>) (token-a-trait <sip-010-trait>))
+    (let (
+        (sender tx-sender)
+        (contract-address (as-contract tx-sender))
+    )
+        (asserts! (> amount u0) err-invalid-amount)
+        ;; Transfer Token B from sender to contract
+        (try! (contract-call? token-b-trait transfer amount sender contract-address none))
+        ;; Transfer Token A from contract to sender
+        (as-contract (contract-call? token-a-trait transfer amount contract-address sender none))
+    )
+)
+
+(define-public (provide-liquidity (amount-a uint) (amount-b uint) (token-a-trait <sip-010-trait>) (token-b-trait <sip-010-trait>))
+    (let (
+        (sender tx-sender)
+        (contract-address (as-contract tx-sender))
+    )
+        (try! (contract-call? token-a-trait transfer amount-a sender contract-address none))
+        (contract-call? token-b-trait transfer amount-b sender contract-address none)
+    )
+)
