@@ -1,0 +1,54 @@
+# Stacks Swap
+
+A premium, decentralized token swap application built on the Stacks blockchain. This project demonstrates seamless wallet integration, smart contract interaction, and a modern, glassmorphism-inspired UI.
+
+## Features
+
+- **Wallet Integration**: Connect with Leather, Xverse, or other Stacks wallets using Stacks Connect.
+- **Token Swapping**: Swap between mock tokens (SIP-010) seamlessly.
+- **Real-time Interaction**: Direct calls to Clarity smart contracts for trustless execution.
+- **Premium UI**: Designed with a focus on aesthetics, featuring glassmorphism, gradients, and smooth animations.
+
+## Tech Stack
+
+- **Frontend**: React (Vite), Vanilla CSS (Custom Design System)
+- **Blockchain**: Stacks (Clarity Smart Contracts)
+- **SDKs**: @stacks/connect, @stacks/network, @stacks/transactions
+- **Development**: Clarinet
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v16+)
+- Clarinet (for smart contract testing)
+
+### Installation
+
+1.  Clone the repository.
+2.  Install frontend dependencies:
+    ```bash
+    cd frontend
+    npm install
+    ```
+3.  Run the development server:
+    ```bash
+    npm run dev
+    ```
+
+### Smart Contracts
+
+The contracts are located in the `contracts/` directory.
+- `sip-010-trait`: Standard fungible token trait.
+- `token-a`, `token-b`: Mock tokens for testing.
+- `swap`: The logic for swapping tokens.
+
+Run tests with:
+```bash
+cd contracts
+clarinet test
+```
+
+## Talent Protocol
+
+This project serves as a demonstration of building "legit" DeFi applications on Bitcoin layers.
